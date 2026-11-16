@@ -1,0 +1,29 @@
+# ===== Java / Maven =====
+backend/target/
+*.class
+*.log
+hs_err_pid*
+
+# ===== Angular / Node =====
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# ===== IDEs =====
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# ===== Sistema =====
+.DS_Store
+Thumbs.db
+
+# ===== Segredos e uploads =====
+.env
+*.env
+application-local.properties
+uploads/
+videos/
