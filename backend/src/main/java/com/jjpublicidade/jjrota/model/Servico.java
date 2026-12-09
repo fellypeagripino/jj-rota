@@ -62,7 +62,7 @@ public class Servico {
     // Soma o tempo de todas as saídas finalizadas
     public double horasCumpridas() {
         long minutos = saidas.stream().mapToLong(Saida::minutos).sum();
-        return minutos / 60.0;
+        return Math.round(minutos / 60.0 * 100) / 100.0;
     }
     
 	public List<Saida> getSaidas() {

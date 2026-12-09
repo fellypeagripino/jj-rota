@@ -16,4 +16,5 @@ public interface ServicoRepository extends MongoRepository<Servico, String> {
     // Usado pra checar conflito: serviços que ocupam a agenda perto do horário
     List<Servico> findByStatusInAndDataHoraBetween(List<StatusServico> status,
             LocalDateTime inicio, LocalDateTime fim);
+    List<Servico> findByClienteIdOrderByDataHoraDesc(String clienteId);
 }
