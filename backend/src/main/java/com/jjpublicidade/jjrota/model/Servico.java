@@ -10,6 +10,10 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
+import java.util.ArrayList;
+import java.util.List;
+
+
 @Document(collection = "servicos")
 public class Servico {
 
@@ -46,12 +50,28 @@ public class Servico {
     private StatusServico status;
 
     private String motivoCancelamento;
+    
+    // Composição: as saídas vivem dentro do serviço
+    private List<Saida> saidas = new ArrayList<>();
 
     // Horário em que o serviço termina (início + horas contratadas)
     public LocalDateTime fimPrevisto() {
         return dataHora.plusHours(horasContratadas);
-        
     }
+
+    // Soma o tempo de todas as saídas finalizadas
+    public double horasCumpridas() {
+        long minutos = saidas.stream().mapToLong(Saida::minutos).sum();
+        return minutos / 60.0;
+    }
+    
+	public List<Saida> getSaidas() {
+		return saidas;
+	}
+
+	public void setSaidas(List<Saida> saidas) {
+		this.saidas = saidas;
+	}
 
 	public String getId() {
 		return id;

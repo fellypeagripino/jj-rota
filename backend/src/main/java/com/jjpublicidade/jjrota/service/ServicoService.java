@@ -10,8 +10,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.jjpublicidade.jjrota.model.Localizacao;
+import com.jjpublicidade.jjrota.model.Saida;
 import com.jjpublicidade.jjrota.model.Servico;
 import com.jjpublicidade.jjrota.model.StatusServico;
+import com.jjpublicidade.jjrota.model.Turno;
 import com.jjpublicidade.jjrota.repository.ClienteRepository;
 import com.jjpublicidade.jjrota.repository.ServicoRepository;
 
@@ -125,4 +128,75 @@ public class ServicoService {
         servico.setMotivoCancelamento(motivo);
         return repository.save(servico);
     }
+    
+    // Carro saiu: grava hora e local de início
+    public Servico iniciarSaida(String id, Turno turno, Localizacao local, String rua) {
+        Servico servico = buscarPorId(id);
+        if (servico.getStatus() == StatusServico.CANCELADO || servico.getStatus() == StatusServico.CONCLUIDO) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Serviço cancelado ou concluído não pode ter nova saída");
+        }
+        if (servico.getSaidas().stream().anyMatch(Saida::emAndamento)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Já existe uma saída em andamento neste serviço");
+        }
+        Saida saida = new Saida();
+        saida.setNumero(servico.getSaidas().size() + 1);
+        saida.setTurno(turno);
+        saida.setInicio(LocalDateTime.now());
+        saida.setLocalInicio(local);
+        saida.setRua(rua);
+        servico.getSaidas().add(saida);
+        servico.setStatus(StatusServico.EM_ANDAMENTO);
+        return repository.save(servico);
+    }
+
+    // Carro voltou: grava hora e local de fim
+    public Servico finalizarSaida(String id, Localizacao local) {
+        Servico servico = buscarPorId(id);
+        Saida saida = servico.getSaidas().stream()
+                .filter(Saida::emAndamento)
+                .findFirst()
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                        "Não há saída em andamento neste serviço"));
+        saida.setFim(LocalDateTime.now());
+        saida.setLocalFim(local);
+        atualizarStatus(servico);
+        return repository.save(servico);
+    }
+
+    // RN03: registro manual quando esqueceu de apertar na hora
+    public Servico registrarSaidaManual(String id, Turno turno, LocalDateTime inicio,
+            LocalDateTime fim, String rua, String justificativa) {
+        Servico servico = buscarPorId(id);
+        if (justificativa == null || justificativa.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "O registro manual precisa de uma justificativa");
+        }
+        if (inicio == null || fim == null || !fim.isAfter(inicio)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "O fim da saída deve ser depois do início");
+        }
+        Saida saida = new Saida();
+        saida.setNumero(servico.getSaidas().size() + 1);
+        saida.setTurno(turno);
+        saida.setInicio(inicio);
+        saida.setFim(fim);
+        saida.setRua(rua);
+        saida.setRegistroManual(true);
+        saida.setJustificativa(justificativa);
+        servico.getSaidas().add(saida);
+        atualizarStatus(servico);
+        return repository.save(servico);
+    }
+
+    // Se já cumpriu as horas contratadas, o serviço fica CONCLUIDO
+    private void atualizarStatus(Servico servico) {
+        if (servico.horasCumpridas() >= servico.getHorasContratadas()) {
+            servico.setStatus(StatusServico.CONCLUIDO);
+        } else {
+            servico.setStatus(StatusServico.AGENDADO);
+        }
+    }
+    
 }

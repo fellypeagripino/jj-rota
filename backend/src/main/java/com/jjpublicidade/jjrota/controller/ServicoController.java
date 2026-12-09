@@ -6,9 +6,19 @@ import java.util.List;
 
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
+import com.jjpublicidade.jjrota.model.Localizacao;
 import com.jjpublicidade.jjrota.model.Servico;
+import com.jjpublicidade.jjrota.model.Turno;
 import com.jjpublicidade.jjrota.service.ServicoService;
 
 import jakarta.validation.Valid;
@@ -20,6 +30,10 @@ public class ServicoController {
     // Formatos simples do que chega no corpo do pedido
     public record RemarcarRequest(LocalDateTime dataHora) {}
     public record CancelarRequest(String motivo) {}
+    public record IniciarSaidaRequest(Turno turno, Double latitude, Double longitude, String rua) {}
+    public record FinalizarSaidaRequest(Double latitude, Double longitude) {}
+    public record SaidaManualRequest(Turno turno, LocalDateTime inicio, LocalDateTime fim,
+            String rua, String justificativa) {}
 
     private final ServicoService service;
 
@@ -54,5 +68,29 @@ public class ServicoController {
     @PatchMapping("/{id}/cancelar")
     public Servico cancelar(@PathVariable String id, @RequestBody CancelarRequest pedido) {
         return service.cancelar(id, pedido.motivo());
+    }
+    @PostMapping("/{id}/saidas")
+    public Servico iniciarSaida(@PathVariable String id, @RequestBody IniciarSaidaRequest pedido) {
+        return service.iniciarSaida(id, pedido.turno(),
+                local(pedido.latitude(), pedido.longitude()), pedido.rua());
+    }
+
+    @PatchMapping("/{id}/saidas/finalizar")
+    public Servico finalizarSaida(@PathVariable String id, @RequestBody FinalizarSaidaRequest pedido) {
+        return service.finalizarSaida(id, local(pedido.latitude(), pedido.longitude()));
+    }
+
+    @PostMapping("/{id}/saidas/manual")
+    public Servico saidaManual(@PathVariable String id, @RequestBody SaidaManualRequest pedido) {
+        return service.registrarSaidaManual(id, pedido.turno(), pedido.inicio(),
+                pedido.fim(), pedido.rua(), pedido.justificativa());
+    }
+
+    // Se o celular não mandou a localização, guarda vazio
+    private Localizacao local(Double latitude, Double longitude) {
+        if (latitude == null || longitude == null) {
+            return null;
+        }
+        return new Localizacao(latitude, longitude);
     }
 }
