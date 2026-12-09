@@ -8,6 +8,7 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.jjpublicidade.jjrota.model.Localizacao;
@@ -17,6 +18,7 @@ import com.jjpublicidade.jjrota.model.StatusServico;
 import com.jjpublicidade.jjrota.model.Turno;
 import com.jjpublicidade.jjrota.repository.ClienteRepository;
 import com.jjpublicidade.jjrota.repository.ServicoRepository;
+import com.jjpublicidade.jjrota.storage.StorageService;
 
 @Service
 public class ServicoService {
@@ -35,10 +37,14 @@ public class ServicoService {
 
     private final ServicoRepository repository;
     private final ClienteRepository clienteRepository;
+    private final StorageService storageService;
 
-    public ServicoService(ServicoRepository repository, ClienteRepository clienteRepository) {
+    public ServicoService(ServicoRepository repository, ClienteRepository clienteRepository,
+            StorageService storageService) {
         this.repository = repository;
         this.clienteRepository = clienteRepository;
+        this.storageService = storageService;
+    
     }
 
     public Servico registrar(Servico servico) {
@@ -196,7 +202,19 @@ public class ServicoService {
             servico.setStatus(StatusServico.CONCLUIDO);
         } else {
             servico.setStatus(StatusServico.AGENDADO);
+            
         }
     }
-    
+    // RNF06: anexa o vídeo de comprovação a uma saída (expira em 90 dias)
+    public Servico anexarVideo(String id, int numeroSaida, MultipartFile arquivo) {
+        Servico servico = buscarPorId(id);
+        Saida saida = servico.getSaidas().stream()
+                .filter(s -> s.getNumero() == numeroSaida)
+                .findFirst()
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Saída não encontrada"));
+        storageService.apagar(saida.getVideoArquivo()); // se já tinha vídeo, troca pelo novo
+        saida.setVideoArquivo(storageService.salvarVideo(arquivo));
+        saida.setVideoExpiraEm(LocalDate.now().plusDays(90));
+        return repository.save(servico);
+    }
 }

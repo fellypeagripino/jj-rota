@@ -6,6 +6,7 @@ import java.util.List;
 
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.jjpublicidade.jjrota.model.Localizacao;
 import com.jjpublicidade.jjrota.model.Servico;
@@ -86,6 +88,11 @@ public class ServicoController {
                 pedido.fim(), pedido.rua(), pedido.justificativa());
     }
 
+    @PostMapping(value = "/{id}/saidas/{numero}/video", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public Servico enviarVideo(@PathVariable String id, @PathVariable int numero,
+            @RequestParam("video") MultipartFile video) {
+        return service.anexarVideo(id, numero, video);
+    }
     // Se o celular não mandou a localização, guarda vazio
     private Localizacao local(Double latitude, Double longitude) {
         if (latitude == null || longitude == null) {

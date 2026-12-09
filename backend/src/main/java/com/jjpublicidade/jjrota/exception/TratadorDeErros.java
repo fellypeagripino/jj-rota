@@ -8,6 +8,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.server.ResponseStatusException;
 
 @RestControllerAdvice
@@ -37,6 +38,13 @@ public class TratadorDeErros {
         return ResponseEntity.status(ex.getStatusCode()).body(Map.of("erro", mensagem));
     }
 
+    // Vídeo maior que 50 MB
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<Map<String, String>> arquivoGrande(MaxUploadSizeExceededException ex) {
+        return ResponseEntity.status(HttpStatus.CONTENT_TOO_LARGE)
+                .body(Map.of("erro", "O vídeo pode ter no máximo 50 MB"));
+    }
+    
     // Qualquer outro erro: nunca mostra detalhes internos
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, String>> geral(Exception ex) {

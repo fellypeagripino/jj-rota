@@ -1,6 +1,7 @@
 package com.jjpublicidade.jjrota.model;
 
 import java.time.Duration;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class Saida {
@@ -19,8 +20,29 @@ public class Saida {
     // RN03: quando você esquece de apertar "Iniciar" na hora
     private boolean registroManual;
     private String justificativa;
+    
+    // Vídeo de comprovação (RNF06): nome do arquivo e quando expira (90 dias)
+    private String videoArquivo;
+    private LocalDate videoExpiraEm;
+    
 
-    public boolean emAndamento() {
+    public String getVideoArquivo() {
+		return videoArquivo;
+	}
+
+	public void setVideoArquivo(String videoArquivo) {
+		this.videoArquivo = videoArquivo;
+	}
+
+	public LocalDate getVideoExpiraEm() {
+		return videoExpiraEm;
+	}
+
+	public void setVideoExpiraEm(LocalDate videoExpiraEm) {
+		this.videoExpiraEm = videoExpiraEm;
+	}
+
+	public boolean emAndamento() {
         return inicio != null && fim == null;
     }
 
