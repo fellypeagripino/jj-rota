@@ -19,6 +19,13 @@ public class ClienteService {
     }
 
     public Cliente cadastrar(Cliente cliente) {
+        if (cliente.getCpfCnpj() != null && !cliente.getCpfCnpj().isBlank()
+                && repository.existsByCpfCnpj(cliente.getCpfCnpj())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Já existe um cliente cadastrado com esse CPF/CNPJ");
+        }
+    	
+    	
         cliente.setId(null);          // o Mongo cria o id
         cliente.setAtivo(true);       // todo cliente novo começa ativo
         cliente.gerarTokenAcesso();   // cria o código do link

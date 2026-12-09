@@ -12,4 +12,5 @@ public interface ClienteRepository extends MongoRepository<Cliente, String> {
     List<Cliente> findByAtivoTrue();
 
     Optional<Cliente> findByTokenAcesso(String tokenAcesso);
+    boolean existsByCpfCnpj(String cpfCnpj);
 }
