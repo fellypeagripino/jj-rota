@@ -1,0 +1,139 @@
+/* ===== Cores só desta tela ===== */
+:host {
+  --preto: #05070b;
+  --branco: #f5f7fb;
+  --cinza: #8a93a6;
+  --azul: #2f6bff;
+  --azul-claro: #6f9bff;
+  --borda: rgba(255, 255, 255, .07);
+
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--preto);
+  color: var(--branco);
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+}
+
+/* ===== Fundo ===== */
+.ondas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.brilho {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(70% 55% at 50% 115%, rgba(40, 90, 210, .8), rgba(22, 45, 105, .3) 55%, transparent 75%);
+}
+
+.pagina {
+  position: relative; z-index: 1;
+  height: 100%; display: grid; place-items: center; padding: 24px;
+}
+
+/* ===== Cartão ===== */
+.cartao {
+  position: relative; width: 100%; max-width: 440px;
+  padding: 44px 32px 34px; border-radius: 28px;
+  background: linear-gradient(180deg, #24272e 0%, #14161b 38%, #0f1013 100%);
+  border: 1px solid var(--borda);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .08);
+  animation: sobe .7s ease-out both;
+
+  /* filete de luz azul nas laterais */
+  &::before {
+    content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+    background: linear-gradient(180deg, transparent 25%, rgba(80, 130, 255, .95) 50%, transparent 80%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+}
+
+@keyframes sobe { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+.logo { display: block; width: 92px; margin: 0 auto 22px; }
+
+h1 { margin: 0; font-size: 44px; font-weight: 400; text-align: center; letter-spacing: -1.2px; line-height: 1.05; }
+
+.sub {
+  color: #a9b0bf; font-size: 14.5px; text-align: center; line-height: 1.55;
+  max-width: 320px; margin: 12px auto 32px;
+}
+
+/* ===== Campos (rótulo que sobe) ===== */
+.campo {
+  position: relative; margin-bottom: 14px;
+
+  input {
+    width: 100%; height: 58px; padding: 20px 50px 6px 50px;
+    border-radius: 999px; border: 1px solid rgba(255, 255, 255, .06);
+    background: #0d0e11; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .6);
+    color: var(--branco); font: inherit; font-size: 15px; outline: none; transition: .2s;
+
+    &:focus {
+      border-color: rgba(70, 120, 255, .7); background: #0d0f15;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, .6), 0 0 0 4px rgba(47, 107, 255, .1), -6px 0 18px -8px rgba(70, 120, 255, .8);
+    }
+  }
+
+  label {
+    position: absolute; left: 50px; top: 50%; transform: translateY(-50%);
+    font-size: 15px; color: #6b7386; pointer-events: none; transition: all .2s ease;
+  }
+
+  /* clicou OU tem texto → o rótulo sobe */
+  input:focus + label,
+  input:not(:placeholder-shown) + label { top: 17px; font-size: 11.5px; letter-spacing: .3px; color: var(--azul-claro); }
+  input:not(:focus):not(:placeholder-shown) + label { color: var(--cinza); }
+
+  .ic {
+    position: absolute; left: 20px; top: 50%; transform: translateY(-50%);
+    width: 18px; height: 18px; stroke: var(--cinza); transition: .2s;
+  }
+  input:focus ~ .ic { stroke: var(--azul-claro); }
+
+  &.erro input { border-color: #e5484d; animation: treme .3s; }
+}
+
+@keyframes treme { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+.olho {
+  position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+  background: none; border: 0; padding: 4px; cursor: pointer;
+  svg { width: 18px; height: 18px; stroke: var(--cinza); }
+  &:hover svg { stroke: var(--branco); }
+}
+
+/* ===== Lembrar / esqueci ===== */
+.linha {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px; margin: 6px 8px 26px; color: var(--cinza);
+  a { color: var(--azul-claro); text-decoration: none; &:hover { text-decoration: underline; } }
+}
+.lembrar { display: flex; gap: 8px; align-items: center; cursor: pointer; input { accent-color: var(--azul); } }
+
+/* ===== Botão ===== */
+.entrar {
+  width: 100%; height: 56px; border-radius: 999px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  font: inherit; font-size: 17px; font-weight: 500; color: #fff;
+  background: linear-gradient(180deg, #2a2d34, #1f2126);
+  border: 1px solid var(--borda); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); transition: .25s;
+
+  &:hover {
+    background: linear-gradient(180deg, #3a6dff, #2a56db); border-color: rgba(120, 160, 255, .5);
+    box-shadow: 0 12px 30px rgba(47, 107, 255, .35), inset 0 1px 0 rgba(255, 255, 255, .2);
+    transform: translateY(-1px);
+  }
+  &:active { transform: translateY(1px) scale(.99); }
+  &.carregando { pointer-events: none; background: linear-gradient(180deg, #2f5fe0, #244fc4); }
+}
+
+.giro {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .35); border-top-color: #fff;
+  animation: gira .7s linear infinite;
+}
+@keyframes gira { to { transform: rotate(360deg); } }
+
+.rodape {
+  position: absolute; bottom: 18px; left: 0; right: 0; margin: 0; z-index: 1;
+  text-align: center; font-size: 12px; color: #4d5568;
+}

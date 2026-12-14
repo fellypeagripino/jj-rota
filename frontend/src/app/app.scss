@@ -1,0 +1,68 @@
+/* Tela dividida: menu fixo à esquerda + conteúdo */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ===== MENU LATERAL ===== */
+.menu {
+  width: 250px;
+  background: linear-gradient(180deg, var(--azul-escuro), #0a1c33);
+  color: var(--branco);
+  padding: 24px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 24px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  strong { display: block; font-size: 20px; }
+  small  { color: rgba(255, 255, 255, 0.6); font-size: 12px; }
+}
+
+.logo-icone {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--amarelo);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  a {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: 0.2s;
+
+    &:hover { background: rgba(255, 255, 255, 0.08); color: var(--branco); }
+  }
+
+  a.ativo {
+    background: rgba(245, 183, 0, 0.15);
+    color: var(--amarelo);
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--amarelo);
+  }
+}
+
+/* ===== CONTEÚDO ===== */
+.conteudo {
+  flex: 1;
+  padding: 32px 40px;
+}

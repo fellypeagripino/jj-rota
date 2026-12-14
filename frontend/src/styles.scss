@@ -1,1 +1,24 @@
 /* You can add global styles to this file, and also import other style files */
+/* ===== Cores do JJ Rota ===== */
+:root {
+  --azul-escuro: #0f2a4a;   /* menu lateral e títulos */
+  --azul: #1f6feb;          /* botões e links */
+  --amarelo: #f5b700;       /* destaque (cor de carro de som 🔊) */
+  --fundo: #f4f6fa;         /* fundo das telas */
+  --branco: #ffffff;        /* cartões */
+  --texto: #1d2433;         /* texto normal */
+  --cinza: #6b7485;         /* texto secundário */
+  --verde: #1a9e5c;         /* concluído / pago */
+  --vermelho: #d93838;      /* erro / cancelado */
+  --raio: 12px;             /* arredondamento dos cantos */
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+}
