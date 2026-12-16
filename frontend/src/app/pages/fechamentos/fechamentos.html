@@ -1,0 +1,143 @@
+<header class="topo">
+  <div>
+    <h1>Fechamentos</h1>
+    <p class="sub">Cobrança dos serviços e descrição da nota fiscal.</p>
+  </div>
+  <button class="novo" (click)="mostrarForm.set(!mostrarForm()); erro.set('')">
+    {{ mostrarForm() ? 'Fechar' : '+ Gerar fechamento' }}
+  </button>
+</header>
+
+@if (aviso()) {
+  <p class="alerta ok">{{ aviso() }}</p>
+}
+
+<!-- ===== Resumo financeiro ===== -->
+<section class="resumo">
+  <div class="numero pendente">
+    <span>A receber</span>
+    <strong>{{ aReceber() | currency }}</strong>
+  </div>
+  <div class="numero pago">
+    <span>Recebido</span>
+    <strong>{{ recebido() | currency }}</strong>
+  </div>
+</section>
+
+<!-- ===== Gerar fechamento ===== -->
+@if (mostrarForm()) {
+  <form class="form" (ngSubmit)="gerar()">
+    <div class="grade">
+      <label class="campo">
+        <span>Cliente</span>
+        <select name="cliente" [(ngModel)]="clienteId" (ngModelChange)="escolherCliente()">
+          <option value="">Selecione o cliente</option>
+          @for (c of clientes(); track c.id) {
+            <option [value]="c.id">{{ c.nome }}</option>
+          }
+        </select>
+      </label>
+      <label class="campo">
+        <span>Período</span>
+        <input name="periodo" [(ngModel)]="periodo" placeholder="12/2026" />
+      </label>
+    </div>
+
+    @if (servicosCliente().length) {
+      <p class="rotulo">Serviços que entram no fechamento</p>
+      <ul class="servicos">
+        @for (s of servicosCliente(); track s.id) {
+          <li [class.marcado]="selecionados().includes(s.id!)" (click)="marcar(s.id!)">
+            <span class="check"></span>
+            <div class="info">
+              <strong>{{ s.descricao || 'Serviço' }}</strong>
+              <span
+                >{{ s.dataHora | date: "dd/MM 'às' HH:mm" }} · {{ s.horasContratadas }}h ·
+                {{ s.cidade }}</span
+              >
+            </div>
+            <strong>{{ s.valor | currency }}</strong>
+          </li>
+        }
+      </ul>
+
+      <div class="totais">
+        <label class="campo desconto">
+          <span>Desconto (R$)</span>
+          <input type="number" name="desconto" min="0" [(ngModel)]="desconto" />
+        </label>
+        <div class="total">
+          <span>Total</span>
+          <strong>{{ subtotal() - (desconto || 0) | currency }}</strong>
+        </div>
+      </div>
+    } @else if (clienteId) {
+      <p class="vazio-mini">Esse cliente não tem serviços para cobrar.</p>
+    }
+
+    @if (erro()) {
+      <p class="alerta erro">{{ erro() }}</p>
+    }
+
+    <button class="salvar" type="submit">Gerar fechamento</button>
+  </form>
+}
+
+<!-- ===== Lista ===== -->
+@if (fechamentos().length === 0) {
+  <div class="vazio">Nenhum fechamento ainda.</div>
+} @else {
+  <ul class="lista">
+    @for (f of fechamentos(); track f.id) {
+      <li class="fechamento" [attr.data-status]="f.status">
+        <div class="cabeca">
+          <div>
+            <strong>{{ nomeCliente(f.clienteId) }}</strong>
+            <span
+              >{{ f.periodo }} · {{ f.servicoIds.length }}
+              {{ f.servicoIds.length === 1 ? 'serviço' : 'serviços' }} · {{ f.totalHoras }}h</span
+            >
+          </div>
+          <div class="valores">
+            @if (f.desconto > 0) {
+              <s>{{ f.subtotal | currency }}</s>
+            }
+            <strong>{{ f.total | currency }}</strong>
+            <span class="status">{{ f.status === 'PAGO' ? 'Pago' : 'Pendente' }}</span>
+          </div>
+        </div>
+
+        <button type="button" class="ver-nota" (click)="alternarNota(f.id!)">
+          {{ notaAberta() === f.id ? 'Ocultar descrição da nota' : 'Ver descrição da nota' }}
+        </button>
+
+        @if (notaAberta() === f.id) {
+          <div class="nota">
+            <p>{{ f.nfseDescricao }}</p>
+            <button type="button" class="copiar" (click)="copiar(f.nfseDescricao)">Copiar</button>
+          </div>
+        }
+
+        @if (f.status === 'PAGO') {
+          <p class="pago-info">
+            ✓ Pago via {{ f.formaPagamento }} em {{ f.dataPagamento | date: 'dd/MM/yyyy' }}
+          </p>
+        } @else if (pagandoId() === f.id) {
+          <div class="pagar">
+            <select name="forma" [(ngModel)]="formaPagamento">
+              <option value="PIX">PIX</option>
+              <option value="TRANSFERENCIA">Transferência</option>
+              <option value="DINHEIRO">Dinheiro</option>
+            </select>
+            <button type="button" class="confirmar" (click)="pagar(f)">Confirmar pagamento</button>
+            <button type="button" class="cancelar" (click)="pagandoId.set(null)">Cancelar</button>
+          </div>
+        } @else {
+          <button type="button" class="registrar" (click)="pagandoId.set(f.id!)">
+            Registrar pagamento
+          </button>
+        }
+      </li>
+    }
+  </ul>
+}

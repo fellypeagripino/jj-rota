@@ -226,4 +226,8 @@ public class ServicoService {
         saida.setVideoExpiraEm(LocalDate.now().plusDays(90));
         return repository.save(servico);
     }
+    // Serviços de um cliente (pra montar o fechamento)
+    public List<Servico> doCliente(String clienteId) {
+        return repository.findByClienteIdOrderByDataHoraDesc(clienteId);
+    }
 }

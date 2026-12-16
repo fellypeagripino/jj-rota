@@ -51,4 +51,9 @@ public class FechamentoController {
     public Fechamento registrarPagamento(@PathVariable String id, @RequestBody PagamentoRequest pedido) {
         return service.registrarPagamento(id, pedido.forma(), pedido.data());
     }
+    
+    @GetMapping
+    public List<Fechamento> listar() {
+        return service.listarTodos();
+    }
 }

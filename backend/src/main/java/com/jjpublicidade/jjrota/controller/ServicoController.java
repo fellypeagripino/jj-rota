@@ -93,6 +93,11 @@ public class ServicoController {
             @RequestParam("video") MultipartFile video) {
         return service.anexarVideo(id, numero, video);
     }
+    
+    @GetMapping("/cliente/{clienteId}")
+    public List<Servico> doCliente(@PathVariable String clienteId) {
+        return service.doCliente(clienteId);
+    }
     // Se o celular não mandou a localização, guarda vazio
     private Localizacao local(Double latitude, Double longitude) {
         if (latitude == null || longitude == null) {

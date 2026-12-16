@@ -46,3 +46,22 @@ export interface Servico {
   status?: StatusServico;
   saidas?: Saida[];
 }
+
+export type StatusPagamento = 'PENDENTE' | 'PAGO';
+export type FormaPagamento = 'PIX' | 'TRANSFERENCIA' | 'DINHEIRO';
+
+export interface Fechamento {
+  id?: string;
+  clienteId: string;
+  servicoIds: string[];
+  periodo: string;
+  totalHoras: number;
+  subtotal: number;
+  desconto: number;
+  total: number;
+  nfseDescricao: string;
+  nfseNumero?: string;
+  status: StatusPagamento;
+  formaPagamento?: FormaPagamento;
+  dataPagamento?: string;
+}

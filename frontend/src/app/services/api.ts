@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Cliente, Servico } from '../models/modelos';
+import { Cliente, Fechamento, FormaPagamento, Servico } from '../models/modelos';
 
 @Injectable({ providedIn: 'root' })
 export class Api {
@@ -31,5 +31,21 @@ export class Api {
 
   registrarServico(servico: Servico): Observable<Servico> {
     return this.http.post<Servico>(`${this.url}/servicos`, servico);
+  }
+    servicosDoCliente(clienteId: string): Observable<Servico[]> {
+    return this.http.get<Servico[]>(`${this.url}/servicos/cliente/${clienteId}`);
+  }
+
+  // ===== Fechamentos =====
+  listarFechamentos(): Observable<Fechamento[]> {
+    return this.http.get<Fechamento[]>(`${this.url}/fechamentos`);
+  }
+
+  gerarFechamento(pedido: { clienteId: string; servicoIds: string[]; periodo: string; desconto: number }): Observable<Fechamento> {
+    return this.http.post<Fechamento>(`${this.url}/fechamentos`, pedido);
+  }
+
+  registrarPagamento(id: string, forma: FormaPagamento, data: string): Observable<Fechamento> {
+    return this.http.patch<Fechamento>(`${this.url}/fechamentos/${id}/pagamento`, { forma, data });
   }
 }

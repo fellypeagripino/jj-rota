@@ -4,6 +4,7 @@ import { Shell } from './layout/shell/shell';
 import { Agenda } from './pages/agenda/agenda';
 import { NovoPedido } from './pages/novo-pedido/novo-pedido';
 import { Clientes } from './pages/clientes/clientes';
+import { Fechamentos } from './pages/fechamentos/fechamentos';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -17,6 +18,7 @@ export const routes: Routes = [
       { path: 'agenda', component: Agenda },
       { path: 'novo-pedido', component: NovoPedido },
       { path: 'clientes', component: Clientes },
+      { path: 'fechamentos', component: Fechamentos },
     ],
   },
 

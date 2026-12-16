@@ -2,6 +2,8 @@ package com.jjpublicidade.jjrota.service;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Comparator;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
@@ -29,6 +31,10 @@ public class FechamentoService {
         this.repository = repository;
         this.servicoRepository = servicoRepository;
         this.clienteRepository = clienteRepository;
+    }
+    // Todos os fechamentos, do mais novo pro mais antigo
+    public List<Fechamento> listarTodos() {
+        return repository.findAllByOrderByIdDesc();
     }
 
     // Junta vários serviços num fechamento só (como na planilha)
@@ -88,8 +94,29 @@ public class FechamentoService {
         String horasTexto = totalHoras % 1 == 0
                 ? String.valueOf((int) totalHoras)
                 : String.valueOf(totalHoras);
+        // Descrição da nota: as datas e horas de cada serviço
+        DateTimeFormatter dia = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        List<Servico> ordenados = servicos.stream()
+                .sorted(Comparator.comparing(Servico::getDataHora))
+                .toList();
+
+        String datas;
+        if (ordenados.size() == 1) {
+            datas = "no dia " + ordenados.get(0).getDataHora().format(dia);
+        } else {
+            List<String> partes = ordenados.stream().map(s -> {
+                String p = s.getDataHora().format(dia) + " (" + s.getHorasContratadas() + "h";
+                if (s.getDescricao() != null && !s.getDescricao().isBlank()) {
+                    p += " – " + s.getDescricao();
+                }
+                return p + ")";
+            }).toList();
+            datas = "nos dias " + String.join(", ", partes.subList(0, partes.size() - 1))
+                    + " e " + partes.get(partes.size() - 1);
+        }
+
         f.setNfseDescricao("Prestação de serviço: divulgação em carro de som, "
-                + horasTexto + " horas, referente a " + periodo + " (" + itens + ").");
+                + horasTexto + " horas, " + datas + ", referente a " + periodo + ".");
         f.setStatus(StatusPagamento.PENDENTE);
         return repository.save(f);
     }

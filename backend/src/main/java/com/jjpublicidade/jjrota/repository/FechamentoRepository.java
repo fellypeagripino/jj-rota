@@ -13,6 +13,8 @@ public interface FechamentoRepository extends MongoRepository<Fechamento, String
 
     // Lista quem está devendo
     List<Fechamento> findByStatus(StatusPagamento status);
+    
+    List<Fechamento> findAllByOrderByIdDesc();
 
     // Evita cobrar o mesmo serviço duas vezes
     boolean existsByServicoIdsContaining(String servicoId);
