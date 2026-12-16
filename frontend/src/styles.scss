@@ -24,3 +24,12 @@ body {
   color: var(--texto);
   -webkit-font-smoothing: antialiased;
 }
+/* Preenchimento automático do Chrome: mantém o campo escuro em todas as telas */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #0a0c10 inset !important;
+  -webkit-text-fill-color: var(--texto) !important;
+  caret-color: var(--texto);
+  transition: background-color 9999s;
+}

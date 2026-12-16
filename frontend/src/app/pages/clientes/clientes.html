@@ -1,0 +1,100 @@
+<header class="topo">
+  <div>
+    <h1>Clientes</h1>
+    <p class="sub">
+      {{ clientes().length }} {{ clientes().length === 1 ? 'cliente ativo' : 'clientes ativos' }}
+    </p>
+  </div>
+  <button class="novo" (click)="abrirNovo()">
+    {{ mostrarForm() ? 'Fechar' : '+ Novo cliente' }}
+  </button>
+</header>
+
+@if (aviso()) {
+  <p class="alerta ok">{{ aviso() }}</p>
+}
+
+<!-- ===== Formulário de cadastro (abre e fecha) ===== -->
+@if (mostrarForm()) {
+  <form class="form" (ngSubmit)="salvar()">
+    <div class="grade">
+      <label class="campo">
+        <span>Nome</span>
+        <input name="nome" [(ngModel)]="form.nome" placeholder="Ex.: Loja Exemplo" />
+      </label>
+      <label class="campo">
+        <span>Telefone / WhatsApp</span>
+        <input name="telefone" [(ngModel)]="form.telefone" placeholder="(83) 90000-0000" />
+      </label>
+      <label class="campo">
+        <span>CPF / CNPJ (opcional)</span>
+        <input name="cpfCnpj" [(ngModel)]="form.cpfCnpj" placeholder="00.000.000/0001-00" />
+      </label>
+      <label class="campo">
+        <span>Cidade</span>
+        <input name="cidade" [(ngModel)]="form.cidade" />
+      </label>
+    </div>
+
+    <div class="chips">
+      @for (t of tipos; track t.valor) {
+        <button
+          type="button"
+          class="chip"
+          [class.ativo]="form.tipo === t.valor"
+          (click)="form.tipo = t.valor"
+        >
+          {{ t.nome }}
+        </button>
+      }
+    </div>
+
+    @if (erro()) {
+      <p class="alerta erro">{{ erro() }}</p>
+    }
+
+    <button class="salvar" type="submit">
+      {{ editandoId() ? 'Salvar alterações' : 'Cadastrar cliente' }}
+    </button>
+  </form>
+}
+
+<!-- ===== Busca ===== -->
+<div class="busca">
+  <svg viewBox="0 0 24 24">
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-3.5-3.5" />
+  </svg>
+  <input
+    [value]="busca()"
+    (input)="busca.set($any($event.target).value)"
+    placeholder="Buscar por nome ou cidade…"
+  />
+</div>
+
+<!-- ===== Lista ===== -->
+@if (filtrados().length === 0) {
+  <div class="vazio">Nenhum cliente encontrado.</div>
+} @else {
+  <ul class="lista">
+    @for (c of filtrados(); track c.id) {
+      <li class="cliente">
+        <div class="avatar">{{ iniciais(c.nome) }}</div>
+        <div class="info">
+          <strong>{{ c.nome }}</strong>
+          <span>{{ c.telefone }} · {{ c.cidade || '—' }}</span>
+        </div>
+        <span class="tipo">{{ nomeTipo(c.tipo) }}</span>
+        <button class="editar" (click)="editar(c)" title="Editar cliente">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
+        </button>
+        <button class="inativar" (click)="inativar(c)" title="Inativar cliente">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" /></svg>
+        </button>
+      </li>
+    }
+  </ul>
+}

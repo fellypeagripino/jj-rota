@@ -16,9 +16,14 @@ export class Api {
   cadastrarCliente(cliente: Cliente): Observable<Cliente> {
     return this.http.post<Cliente>(`${this.url}/clientes`, cliente);
   }
-
+  inativarCliente(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.url}/clientes/${id}`);
+  }
+  atualizarCliente(id: string, cliente: Cliente): Observable<Cliente> {
+    return this.http.put<Cliente>(`${this.url}/clientes/${id}`, cliente);
+  }
   // ===== Serviços =====
-   agenda(inicio: string, fim?: string): Observable<Servico[]> {
+  agenda(inicio: string, fim?: string): Observable<Servico[]> {
     let params = new HttpParams().set('inicio', inicio);
     if (fim) params = params.set('fim', fim);
     return this.http.get<Servico[]>(`${this.url}/servicos`, { params });
