@@ -85,6 +85,27 @@
           <span>{{ c.telefone }} · {{ c.cidade || '—' }}</span>
         </div>
         <span class="tipo">{{ nomeTipo(c.tipo) }}</span>
+
+        <button
+          type="button"
+          class="editar whats"
+          (click)="enviarLink(c)"
+          title="Enviar link pelo WhatsApp"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z" />
+          </svg>
+        </button>
+
         <button class="editar" (click)="editar(c)" title="Editar cliente">
           <svg viewBox="0 0 24 24">
             <path d="M12 20h9" />

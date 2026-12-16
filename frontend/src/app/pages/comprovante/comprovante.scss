@@ -1,0 +1,211 @@
+// Página pública: pensada primeiro pro celular (o cliente abre pelo WhatsApp)
+:host {
+  display: block;
+  min-height: 100vh;
+  background:
+    radial-gradient(600px 300px at 50% -80px, color-mix(in srgb, var(--azul) 28%, transparent), transparent),
+    var(--fundo);
+  color: var(--texto);
+}
+
+.pagina {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px 18px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+// ===== Cabeçalho =====
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+  strong {
+    font-size: 15px;
+  }
+  span {
+    font-size: 12px;
+    color: var(--cinza);
+  }
+}
+
+// ===== Saudação =====
+.ola {
+  span {
+    font-size: 14px;
+    color: var(--cinza);
+  }
+  h1 {
+    margin: 2px 0 6px;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+  }
+  p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--cinza);
+  }
+}
+
+// ===== Resumo (3 quadradinhos) =====
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+  }
+  span {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cinza);
+  }
+  strong {
+    font-size: 20px;
+  }
+}
+
+// ===== Lista de serviços =====
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.servico {
+  padding: 14px 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-left: 3px solid var(--azul);
+  border-radius: 14px;
+}
+
+.linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    strong {
+      font-size: 15px;
+      // "quinta-feira" → "Quinta-feira"
+      &::first-letter {
+        text-transform: uppercase;
+      }
+    }
+    span {
+      font-size: 13px;
+      color: var(--cinza);
+    }
+  }
+}
+
+// Etiqueta do status (azul = agendado)
+.status {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--azul) 18%, transparent);
+  color: var(--azul-claro);
+}
+
+// Cores conforme o status
+.servico[data-status='EM_ANDAMENTO'] {
+  border-left-color: var(--verde);
+  .status {
+    background: color-mix(in srgb, var(--verde) 18%, transparent);
+    color: var(--verde);
+  }
+}
+.servico[data-status='CONCLUIDO'] {
+  border-left-color: var(--cinza);
+  .status {
+    background: color-mix(in srgb, var(--cinza) 18%, transparent);
+    color: var(--texto);
+  }
+}
+.servico[data-status='CANCELADO'] {
+  border-left-color: var(--vermelho);
+  opacity: 0.7;
+  .status {
+    background: color-mix(in srgb, var(--vermelho) 18%, transparent);
+    color: var(--vermelho);
+  }
+}
+
+.desc {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+.saidas {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--verde);
+}
+
+// ===== Carregando / erro =====
+.estado {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--cinza);
+
+  &.erro {
+    color: var(--vermelho);
+  }
+}
+
+// ===== Rodapé com botão do WhatsApp =====
+.rodape {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  a {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--azul);
+    color: #fff;
+  }
+  span {
+    font-size: 12px;
+    color: var(--cinza);
+  }
+}

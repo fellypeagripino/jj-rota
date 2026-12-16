@@ -2,7 +2,8 @@
 
 export type TipoCliente = 'ORGAO_PUBLICO' | 'COMERCIO' | 'EVENTO' | 'FAMILIA' | 'FUNERARIA';
 export type TipoServico = 'COMERCIAL' | 'UTILIDADE_PUBLICA' | 'EVENTO' | 'FALECIMENTO';
-export type StatusServico = 'AGUARDANDO_MATERIAL' | 'AGENDADO' | 'EM_ANDAMENTO' | 'CONCLUIDO' | 'CANCELADO';
+export type StatusServico =
+  'AGUARDANDO_MATERIAL' | 'AGENDADO' | 'EM_ANDAMENTO' | 'CONCLUIDO' | 'CANCELADO';
 
 export interface Cliente {
   id?: string;
@@ -12,6 +13,7 @@ export interface Cliente {
   telefone: string;
   cidade?: string;
   ativo?: boolean;
+  tokenAcesso?: string;
 }
 
 export interface Localizacao {
@@ -40,7 +42,7 @@ export interface Servico {
   tipo: TipoServico;
   descricao?: string;
   cidade: string;
-  dataHora: string;          // vem do Java como "2026-12-15T08:00:00"
+  dataHora: string; // vem do Java como "2026-12-15T08:00:00"
   horasContratadas: number;
   valor?: number;
   status?: StatusServico;
@@ -64,4 +66,20 @@ export interface Fechamento {
   status: StatusPagamento;
   formaPagamento?: FormaPagamento;
   dataPagamento?: string;
+}
+// ===== Página pública do cliente (link pelo WhatsApp) =====
+// Só o que o cliente pode ver: sem valores, sem ids (LGPD)
+export interface ServicoPublico {
+  descricao: string;
+  cidade: string;
+  dataHora: string;
+  horasContratadas: number;
+  horasCumpridas: number;
+  status: StatusServico;
+  saidas: Saida[];
+}
+
+export interface Comprovante {
+  cliente: string;
+  servicos: ServicoPublico[];
 }

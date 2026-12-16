@@ -1,0 +1,64 @@
+<main class="pagina">
+  <!-- Cabeçalho com a marca -->
+  <header class="topo">
+    <img src="logo-jj-icone.png" alt="JJ Publicidade" class="logo" />
+    <div>
+      <strong>JJ Publicidade</strong>
+      <span>Comprovante de divulgação</span>
+    </div>
+  </header>
+
+  @if (carregando()) {
+    <p class="estado">Carregando...</p>
+  } @else if (erro()) {
+    <p class="estado erro">{{ erro() }}</p>
+  } @else if (dados()) {
+    @let d = dados()!;
+
+    <!-- Saudação -->
+    <section class="ola">
+      <span>Olá,</span>
+      <h1>{{ d.cliente }}</h1>
+      <p>Aqui você acompanha os serviços de carro de som contratados.</p>
+    </section>
+
+    <!-- Resumo -->
+    <section class="resumo">
+      <div><span>Serviços</span><strong>{{ d.servicos.length }}</strong></div>
+      <div><span>Contratadas</span><strong>{{ horasContratadas() }}h</strong></div>
+      <div><span>Cumpridas</span><strong>{{ horasCumpridas() }}h</strong></div>
+    </section>
+
+    <!-- Lista de serviços -->
+    <ul class="lista">
+      @for (s of d.servicos; track $index) {
+        <li class="servico" [attr.data-status]="s.status">
+          <div class="linha">
+            <div>
+              <strong>{{ s.dataHora | date: "EEEE, dd/MM" }}</strong>
+              <span>{{ s.dataHora | date: "HH:mm" }} · {{ s.horasContratadas }}h · {{ s.cidade }}</span>
+            </div>
+            <span class="status">{{ rotuloStatus(s.status) }}</span>
+          </div>
+          @if (s.descricao) {
+            <p class="desc">{{ s.descricao }}</p>
+          }
+          @if (s.saidas.length) {
+            <p class="saidas">
+              {{ s.saidas.length }} {{ s.saidas.length === 1 ? 'saída registrada' : 'saídas registradas' }}
+              · {{ s.horasCumpridas }}h cumpridas
+            </p>
+          }
+        </li>
+      } @empty {
+        <p class="estado">Nenhum serviço por enquanto.</p>
+      }
+    </ul>
+  }
+
+  <!-- Rodapé com contato -->
+  <footer class="rodape">
+    <a href="https://wa.me/5583981420259" target="_blank" rel="noopener">Falar com a JJ no WhatsApp</a>
+    <span>JJ Publicidade · Areial-PB</span>
+  </footer>
+</main>

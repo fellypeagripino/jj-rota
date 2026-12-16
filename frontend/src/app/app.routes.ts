@@ -5,6 +5,7 @@ import { Agenda } from './pages/agenda/agenda';
 import { NovoPedido } from './pages/novo-pedido/novo-pedido';
 import { Clientes } from './pages/clientes/clientes';
 import { Fechamentos } from './pages/fechamentos/fechamentos';
+import { Comprovante } from './pages/comprovante/comprovante';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -21,6 +22,9 @@ export const routes: Routes = [
       { path: 'fechamentos', component: Fechamentos },
     ],
   },
+
+  // Página pública do cliente (link pelo WhatsApp): sem menu e sem login
+  { path: 'c/:token', component: Comprovante },
 
   // Qualquer endereço que não existe → volta pro login
   { path: '**', redirectTo: 'login' },

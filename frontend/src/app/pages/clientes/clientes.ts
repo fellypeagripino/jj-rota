@@ -68,6 +68,17 @@ export class Clientes {
     this.mostrarForm.set(!this.mostrarForm());
   }
 
+  // Abre o WhatsApp com a mensagem e o link do comprovante do cliente
+  enviarLink(c: Cliente) {
+    const link = `${window.location.origin}/c/${c.tokenAcesso}`;
+    const texto =
+      `Olá, ${c.nome}! Aqui você acompanha os serviços de carro de som ` +
+      `da JJ Publicidade: ${link}`;
+    // Tira tudo que não é número do telefone e põe o 55 do Brasil
+    const numero = '55' + (c.telefone ?? '').replace(/\D/g, '');
+    window.open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, '_blank');
+  }
+
   // Lápis: abre o formulário já preenchido com os dados do cliente
   editar(c: Cliente) {
     this.form = { ...c };

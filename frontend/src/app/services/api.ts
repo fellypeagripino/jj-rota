@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Cliente, Fechamento, FormaPagamento, Servico } from '../models/modelos';
+import { Cliente, Comprovante, Fechamento, FormaPagamento, Servico } from '../models/modelos';
 
 @Injectable({ providedIn: 'root' })
 export class Api {
@@ -32,7 +32,7 @@ export class Api {
   registrarServico(servico: Servico): Observable<Servico> {
     return this.http.post<Servico>(`${this.url}/servicos`, servico);
   }
-    servicosDoCliente(clienteId: string): Observable<Servico[]> {
+  servicosDoCliente(clienteId: string): Observable<Servico[]> {
     return this.http.get<Servico[]>(`${this.url}/servicos/cliente/${clienteId}`);
   }
 
@@ -42,10 +42,20 @@ export class Api {
   }
 
   excluirFechamento(id: string) {
-  return this.http.delete<void>(`${this.url}/fechamentos/${id}`);
-}
+    return this.http.delete<void>(`${this.url}/fechamentos/${id}`);
+  }
 
-  gerarFechamento(pedido: { clienteId: string; servicoIds: string[]; periodo: string; desconto: number }): Observable<Fechamento> {
+  // ===== Público (link do cliente) =====
+  comprovante(token: string): Observable<Comprovante> {
+    return this.http.get<Comprovante>(`${this.url}/publico/${token}`);
+  }
+
+  gerarFechamento(pedido: {
+    clienteId: string;
+    servicoIds: string[];
+    periodo: string;
+    desconto: number;
+  }): Observable<Fechamento> {
     return this.http.post<Fechamento>(`${this.url}/fechamentos`, pedido);
   }
 

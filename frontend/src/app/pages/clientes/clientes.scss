@@ -107,3 +107,10 @@
   svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   &:hover { color: var(--azul-claro); background: rgba(47, 107, 255, .1); border-color: rgba(47, 107, 255, .3); }
 }
+
+// Botão do WhatsApp: mesmo visual do lápis, mas verde ao passar o mouse
+.editar.whats:hover {
+  color: var(--verde);
+  border-color: color-mix(in srgb, var(--verde) 40%, transparent);
+  background: color-mix(in srgb, var(--verde) 12%, transparent);
+}
