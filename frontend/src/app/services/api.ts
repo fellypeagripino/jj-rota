@@ -18,8 +18,9 @@ export class Api {
   }
 
   // ===== Serviços =====
-  agenda(inicio: string, fim: string): Observable<Servico[]> {
-    const params = new HttpParams().set('inicio', inicio).set('fim', fim);
+   agenda(inicio: string, fim?: string): Observable<Servico[]> {
+    let params = new HttpParams().set('inicio', inicio);
+    if (fim) params = params.set('fim', fim);
     return this.http.get<Servico[]>(`${this.url}/servicos`, { params });
   }
 
