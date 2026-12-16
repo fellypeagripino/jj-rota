@@ -1,0 +1,75 @@
+.layout { display: flex; min-height: 100vh; }
+
+/* ===== MENU ===== */
+.menu {
+  width: 260px; flex-shrink: 0;
+  position: sticky; top: 0; height: 100vh;
+  display: flex; flex-direction: column;
+  padding: 22px 14px;
+  background: linear-gradient(180deg, #0d1016, #090b10);
+  border-right: 1px solid var(--borda);
+}
+
+.marca {
+  display: flex; align-items: center; gap: 12px;
+  padding: 4px 10px 22px; margin-bottom: 10px;
+  border-bottom: 1px solid var(--borda);
+  img { width: 52px; }
+  strong { display: block; font-size: 17px; font-weight: 700; letter-spacing: -.3px; }
+  span { font-size: 12px; color: var(--cinza); }
+}
+
+nav {
+  flex: 1; display: flex; flex-direction: column; gap: 2px;
+
+  .secao {
+    font-size: 11px; font-weight: 600; letter-spacing: .8px; text-transform: uppercase;
+    color: #5b6376; padding: 16px 12px 6px;
+  }
+
+  a {
+    position: relative; display: flex; align-items: center; gap: 12px;
+    padding: 11px 12px; border-radius: 10px;
+    color: #aeb5c4; text-decoration: none; font-size: 14.5px; font-weight: 500;
+    transition: .2s;
+
+    svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    &:hover { background: rgba(255, 255, 255, .04); color: var(--texto); }
+
+    /* link da tela aberta */
+    &.ativo {
+      background: rgba(47, 107, 255, .12); color: #fff;
+      svg { stroke: var(--azul-claro); }
+      &::before {
+        content: ''; position: absolute; left: -14px; top: 8px; bottom: 8px; width: 3px;
+        border-radius: 0 3px 3px 0; background: var(--azul); box-shadow: 0 0 12px var(--azul);
+      }
+    }
+  }
+}
+
+/* ===== USUÁRIO ===== */
+.usuario {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px; border-radius: 12px;
+  background: rgba(255, 255, 255, .03); border: 1px solid var(--borda);
+
+  .avatar {
+    width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 700; background: linear-gradient(135deg, var(--azul), #1b3fa8);
+  }
+  .nome {
+    flex: 1; line-height: 1.25;
+    strong { display: block; font-size: 14px; }
+    span { font-size: 12px; color: var(--cinza); }
+  }
+  .sair {
+    color: var(--cinza); display: grid; place-items: center; padding: 6px; border-radius: 8px; transition: .2s;
+    svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    &:hover { color: var(--vermelho); background: rgba(229, 72, 77, .1); }
+  }
+}
+
+/* ===== CONTEÚDO ===== */
+.conteudo { flex: 1; min-width: 0; padding: 32px 40px; }
