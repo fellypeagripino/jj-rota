@@ -125,6 +125,15 @@ public class FechamentoService {
         return repository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Fechamento não encontrado"));
     }
+    // Só exclui fechamento PENDENTE. O pago é histórico do dinheiro que entrou.
+    public void excluir(String id) {
+        Fechamento f = buscarPorId(id);
+        if (f.getStatus() == StatusPagamento.PAGO) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Fechamento pago não pode ser excluído");
+        }
+        repository.delete(f);
+    }
 
     public List<Fechamento> pendentes() {
         return repository.findByStatus(StatusPagamento.PENDENTE);

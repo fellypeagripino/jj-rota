@@ -151,3 +151,19 @@
     text-decoration: underline;
   }
 }
+// Excluir fechamento pendente: vermelho discreto, só destaca no hover
+.excluir {
+  margin-left: 10px;
+  padding: 10px 16px;
+  background: none;
+  border: 1px solid color-mix(in srgb, var(--vermelho) 40%, transparent);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--vermelho);
+  cursor: pointer;
+
+  &:hover {
+    background: color-mix(in srgb, var(--vermelho) 12%, transparent);
+  }
+}

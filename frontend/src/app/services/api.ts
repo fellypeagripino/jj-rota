@@ -41,6 +41,10 @@ export class Api {
     return this.http.get<Fechamento[]>(`${this.url}/fechamentos`);
   }
 
+  excluirFechamento(id: string) {
+  return this.http.delete<void>(`${this.url}/fechamentos/${id}`);
+}
+
   gerarFechamento(pedido: { clienteId: string; servicoIds: string[]; periodo: string; desconto: number }): Observable<Fechamento> {
     return this.http.post<Fechamento>(`${this.url}/fechamentos`, pedido);
   }

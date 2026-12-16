@@ -116,6 +116,23 @@ export class Fechamentos {
       });
   }
 
+  // Exclui só fechamento pendente (o backend recusa se estiver pago)
+  excluir(f: Fechamento) {
+    const nome = this.nomeCliente(f.clienteId);
+    if (
+      !confirm(`Excluir o fechamento de ${nome}? Os serviços voltam a ficar livres para cobrar.`)
+    ) {
+      return;
+    }
+    this.api.excluirFechamento(f.id!).subscribe({
+      next: () => {
+        this.mostrar('Fechamento excluído');
+        this.carregar();
+      },
+      error: (e: HttpErrorResponse) => this.erro.set(e.error?.erro ?? 'Não foi possível excluir'),
+    });
+  }
+
   alternarNota(id: string) {
     this.notaAberta.set(this.notaAberta() === id ? null : id);
   }
