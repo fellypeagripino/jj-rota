@@ -1,0 +1,147 @@
+<header class="topo">
+  <h1>Novo pedido</h1>
+  <p class="sub">Agende um serviço do carro de som. O sistema confere se o horário está livre.</p>
+</header>
+
+<form class="grade" (ngSubmit)="salvar()">
+  <!-- ===== Coluna do formulário ===== -->
+  <div class="coluna">
+    <section class="bloco">
+      <h2>Cliente</h2>
+      <label class="campo">
+        <span>Quem contratou</span>
+        <select name="clienteId" [(ngModel)]="form.clienteId">
+          <option value="" disabled>Selecione o cliente</option>
+          @for (c of clientes(); track c.id) {
+            <option [value]="c.id">{{ c.nome }}</option>
+          }
+        </select>
+      </label>
+      <div class="duas">
+        <label class="campo">
+          <span>Solicitante</span>
+          <input name="solicitanteNome" [(ngModel)]="form.solicitanteNome" placeholder="Ex.: Ana" />
+        </label>
+        <label class="campo">
+          <span>Setor</span>
+          <input
+            name="solicitanteSetor"
+            [(ngModel)]="form.solicitanteSetor"
+            placeholder="Ex.: Gerência"
+          />
+        </label>
+      </div>
+    </section>
+
+    <section class="bloco">
+      <h2>Serviço</h2>
+      <div class="chips">
+        @for (t of tipos; track t.valor) {
+          <button
+            type="button"
+            class="chip"
+            [class.ativo]="form.tipo === t.valor"
+            (click)="form.tipo = t.valor"
+          >
+            {{ t.nome }}
+          </button>
+        }
+      </div>
+      <label class="campo">
+        <span>Descrição do anúncio</span>
+        <textarea
+          name="descricao"
+          rows="3"
+          [(ngModel)]="form.descricao"
+          placeholder="Ex.: Promoção de fim de ano"
+        ></textarea>
+      </label>
+      <label class="campo">
+        <span>Cidade</span>
+        <input name="cidade" [(ngModel)]="form.cidade" />
+      </label>
+    </section>
+
+    <section class="bloco">
+      <h2>Quando</h2>
+      <div class="tres">
+        <label class="campo">
+          <span>Data</span>
+          <input type="date" name="data" [(ngModel)]="form.data" />
+        </label>
+        <label class="campo">
+          <span>Hora de início</span>
+          <input type="time" name="hora" [(ngModel)]="form.hora" />
+        </label>
+        <label class="campo">
+          <span>Horas de som</span>
+          <div class="contador">
+            <button type="button" (click)="mudarHoras(-1)" [disabled]="form.horasContratadas <= 1">
+              −
+            </button>
+            <strong>{{ form.horasContratadas }} h</strong>
+            <button type="button" (click)="mudarHoras(1)" [disabled]="form.horasContratadas >= 30">
+              +
+            </button>
+          </div>
+        </label>
+      </div>
+    </section>
+  </div>
+  <!-- ===== Resumo lateral ===== -->
+  <aside class="resumo">
+    <h2>Resumo</h2>
+
+    <div class="linha">
+      <span>Horas de som</span><strong>{{ form.horasContratadas }}h</strong>
+    </div>
+    <div class="linha">
+      <span>Preço por hora</span><strong>R$ {{ precoHora() }}/h</strong>
+    </div>
+
+    <div class="total">
+      <span>Valor do serviço</span>
+      @if (form.usarPacote) {
+        <s class="antigo">{{ precoTabela() * form.horasContratadas | currency }}</s>
+      }
+      <strong>{{ valorTotal() | currency }}</strong>
+    </div>
+
+    <div class="opcoes">
+      <button
+        type="button"
+        class="opcao"
+        [class.ativo]="!form.usarPacote"
+        (click)="form.usarPacote = false"
+      >
+        Tabela · R$ {{ precoTabela() }}/h
+      </button>
+
+      @if (precoPacote(form.horasContratadas); as pacote) {
+        <button
+          type="button"
+          class="pacote"
+          [class.ativo]="form.usarPacote"
+          (click)="form.usarPacote = !form.usarPacote"
+        >
+          @if (form.usarPacote) {
+            Pacote R$ {{ pacote }}/h aplicado <span class="remover">· remover</span>
+          } @else {
+            aplicar pacote R$ {{ pacote }}/h
+          }
+        </button>
+      }
+    </div>
+
+    @if (erro()) {
+      <p class="alerta erro">{{ erro() }}</p>
+    }
+    @if (sucesso()) {
+      <p class="alerta ok">{{ sucesso() }}</p>
+    }
+
+    <button class="salvar" type="submit" [disabled]="enviando()">
+      {{ enviando() ? 'Agendando…' : 'Agendar serviço' }}
+    </button>
+  </aside>
+</form>

@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { Login } from './pages/login/login';
 import { Shell } from './layout/shell/shell';
 import { Agenda } from './pages/agenda/agenda';
+import { NovoPedido } from './pages/novo-pedido/novo-pedido';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -13,6 +14,7 @@ export const routes: Routes = [
     component: Shell,
     children: [
       { path: 'agenda', component: Agenda },
+      { path: 'novo-pedido', component: NovoPedido },
     ],
   },
 

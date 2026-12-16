@@ -1,0 +1,133 @@
+:host { display: block; max-width: 1100px; }
+
+.topo {
+  margin-bottom: 24px;
+  h1 { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -.6px; }
+}
+.sub { margin: 4px 0 0; color: var(--cinza); font-size: 14.5px; }
+
+/* Formulário à esquerda, resumo à direita */
+.grade { display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start; }
+.coluna { display: flex; flex-direction: column; gap: 16px; }
+
+.bloco, .resumo {
+  padding: 22px; border-radius: var(--raio);
+  background: var(--superficie); border: 1px solid var(--borda);
+  h2 { margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: .8px; text-transform: uppercase; color: var(--cinza); }
+}
+
+/* ===== Campos ===== */
+.campo {
+  display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px;
+  span { font-size: 13px; font-weight: 500; color: #c3c9d6; }
+
+  input, select, textarea {
+    width: 100%; padding: 12px 14px; border-radius: 10px;
+    border: 1px solid var(--borda); background: #0a0c10; color: var(--texto);
+    font: inherit; font-size: 14.5px; outline: none; transition: .15s;
+    &::placeholder { color: #545b68; }
+    &:focus { border-color: var(--azul); box-shadow: 0 0 0 3px rgba(47, 107, 255, .15); }
+  }
+  textarea { resize: vertical; }
+  input::-webkit-calendar-picker-indicator { filter: invert(.8); cursor: pointer; }
+    input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #0a0c10 inset;
+    -webkit-text-fill-color: var(--texto);
+    caret-color: var(--texto);
+  }
+}
+
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tres { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 12px; }
+.duas .campo, .tres .campo { margin-bottom: 0; }
+
+/* ===== Chips de tipo ===== */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.chip {
+  padding: 8px 16px; border-radius: 999px; cursor: pointer; transition: .15s;
+  border: 1px solid var(--borda); background: transparent; color: #c3c9d6; font: inherit; font-size: 13.5px;
+  &:hover { border-color: rgba(255, 255, 255, .2); color: var(--texto); }
+  &.ativo { background: rgba(47, 107, 255, .15); border-color: var(--azul); color: #fff; }
+}
+
+/* ===== Resumo lateral ===== */
+.resumo { position: sticky; top: 32px; }
+
+.linha {
+  display: flex; justify-content: space-between; padding: 10px 0;
+  border-bottom: 1px solid var(--borda); font-size: 14px;
+  span { color: var(--cinza); }
+}
+
+.total {
+  margin: 18px 0; padding: 16px; border-radius: 12px;
+  background: linear-gradient(135deg, rgba(47, 107, 255, .2), rgba(47, 107, 255, .05));
+  border: 1px solid rgba(47, 107, 255, .3);
+  span { display: block; font-size: 13px; color: var(--cinza); margin-bottom: 6px; }
+  strong { font-size: 28px; font-weight: 700; letter-spacing: -.5px; }
+}
+
+.dica { margin: -8px 0 16px; font-size: 12.5px; color: var(--cinza); }
+
+.alerta {
+  margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-size: 13.5px; line-height: 1.4;
+  &.erro { color: #ff9b9e; background: rgba(229, 72, 77, .12); border: 1px solid rgba(229, 72, 77, .3); }
+  &.ok { color: #7be3a8; background: rgba(47, 212, 122, .12); border: 1px solid rgba(47, 212, 122, .3); }
+}
+
+.salvar {
+  width: 100%; height: 50px; border: 0; border-radius: 12px; cursor: pointer;
+  background: var(--azul); color: #fff; font: inherit; font-size: 15px; font-weight: 600; transition: .2s;
+  &:hover:not(:disabled) { background: #3a74ff; transform: translateY(-1px); box-shadow: 0 10px 26px rgba(47, 107, 255, .3); }
+  &:disabled { opacity: .6; cursor: default; }
+}
+.precos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.preco {
+  padding: 8px 0; border-radius: 8px; cursor: pointer; transition: .15s;
+  border: 1px solid var(--borda); background: transparent; color: #c3c9d6;
+  font: inherit; font-size: 12.5px; font-weight: 600;
+  &:hover { border-color: rgba(255, 255, 255, .2); color: var(--texto); }
+  &.ativo { background: rgba(47, 107, 255, .15); border-color: var(--azul); color: #fff; }
+}
+.contador {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 46px; padding: 0 6px; border-radius: 10px;
+  border: 1px solid var(--borda); background: #0a0c10;
+
+  strong { font-size: 16px; font-weight: 700; }
+
+  button {
+    width: 34px; height: 34px; border-radius: 8px; cursor: pointer; transition: .15s;
+    border: 1px solid var(--borda); background: var(--superficie-2); color: var(--texto);
+    font-size: 18px; line-height: 1;
+    &:hover:not(:disabled) { border-color: var(--azul); background: rgba(47, 107, 255, .15); }
+    &:disabled { opacity: .35; cursor: default; }
+  }
+}
+/* ===== Valor cheio riscado ===== */
+.antigo { display: block; font-size: 14px; color: var(--cinza); margin-bottom: 2px; }
+
+/* ===== Tabela x pacote ===== */
+.opcoes {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 18px;
+}
+
+.opcao {
+  padding: 8px 14px; border-radius: 8px; cursor: pointer; transition: .15s;
+  border: 1px solid var(--borda); background: transparent; color: #c3c9d6;
+  font: inherit; font-size: 13px; font-weight: 600;
+  &.ativo { border-color: var(--azul); background: rgba(47, 107, 255, .15); color: #fff; }
+}
+
+/* o pacote fica discreto, parecendo um link */
+.pacote {
+  padding: 2px 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 12.5px; color: var(--cinza);
+  text-decoration: underline; text-underline-offset: 3px; opacity: .75; transition: .15s;
+  &:hover { opacity: 1; color: var(--texto); }
+  &.ativo { opacity: 1; color: var(--verde); text-decoration: none; font-weight: 600; }
+  &.ativo::before { content: '✓ '; }
+}
+.remover { color: var(--cinza); font-weight: 400; margin-left: 4px; text-decoration: underline; }

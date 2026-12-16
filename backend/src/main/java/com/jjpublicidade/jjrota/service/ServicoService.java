@@ -23,12 +23,6 @@ import com.jjpublicidade.jjrota.storage.StorageService;
 @Service
 public class ServicoService {
 
-    // RN05: tabela de preços da JJ
-    private static final BigDecimal VALOR_HORA_PADRAO = new BigDecimal("60");
-    private static final BigDecimal VALOR_HORA_PACOTE = new BigDecimal("50");
-    private static final BigDecimal VALOR_HORA_MINIMO = new BigDecimal("45");
-    private static final int LIMITE_HORAS_PADRAO = 5;
-
     // Só esses status "ocupam" o carro na agenda
     private static final List<StatusServico> OCUPAM_AGENDA =
             List.of(StatusServico.AGENDADO, StatusServico.EM_ANDAMENTO);
@@ -64,21 +58,36 @@ public class ServicoService {
         return repository.save(servico);
     }
 
-    // RN05: sugere o valor pela tabela ou confere o valor negociado
+    // RN05: preço cheio da tabela (sempre R$ 60/h)
+    private BigDecimal precoTabela(int horas) {
+        return new BigDecimal("60");
+    }
+
+    // RN05: menor valor permitido = preço do pacote da faixa
+    private BigDecimal precoMinimo(int horas) {
+        if (horas <= 5) return new BigDecimal("60");
+        if (horas <= 9) return new BigDecimal("50");
+        if (horas <= 14) return new BigDecimal("45");
+        return new BigDecimal("40");
+    }
+    
+    // Sugere o valor pela tabela ou confere o valor negociado
     public BigDecimal calcularValor(int horas, BigDecimal valorNegociado) {
         BigDecimal qtdHoras = BigDecimal.valueOf(horas);
 
         if (valorNegociado == null) {
-            BigDecimal valorHora = horas <= LIMITE_HORAS_PADRAO ? VALOR_HORA_PADRAO : VALOR_HORA_PACOTE;
-            return valorHora.multiply(qtdHoras);
+            return precoTabela(horas).multiply(qtdHoras);
         }
 
-        BigDecimal minimo = VALOR_HORA_MINIMO.multiply(qtdHoras);
+        BigDecimal minimo = precoMinimo(horas).multiply(qtdHoras);
         if (valorNegociado.compareTo(minimo) < 0) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "O valor negociado não pode ser menor que R$ 45,00 por hora");
+                    "Para " + horas + "h o valor mínimo é R$ "
+                    + minimo.setScale(2).toString().replace('.', ',')
+                    + " (R$ " + precoMinimo(horas) + "/h)");
         }
         return valorNegociado;
+    
     }
 
     // RN01: um carro só, então não pode haver dois serviços no mesmo horário
