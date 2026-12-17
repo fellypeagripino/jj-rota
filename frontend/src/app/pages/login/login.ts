@@ -1,5 +1,7 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, signal, viewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, inject, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Api } from '../../services/api';
 
 @Component({
   selector: 'app-login',
@@ -8,12 +10,14 @@ import { Router } from '@angular/router';
   styleUrl: './login.scss',
 })
 export class Login implements AfterViewInit, OnDestroy {
+  private api = inject(Api);
 
   // ===== Estado da tela (signals) =====
   mostrarSenha = signal(false);
   carregando = signal(false);
   erroEmail = signal(false);
   erroSenha = signal(false);
+  erroLogin = signal(''); // mensagem quando e-mail/senha não conferem
 
   // pega o <canvas #ondas> do HTML
   private canvas = viewChild<ElementRef<HTMLCanvasElement>>('ondas');
@@ -29,11 +33,25 @@ export class Login implements AfterViewInit, OnDestroy {
   entrar(email: string, senha: string) {
     this.erroEmail.set(!email.trim());
     this.erroSenha.set(!senha.trim());
+    this.erroLogin.set('');
     if (this.erroEmail() || this.erroSenha()) return;
 
     this.carregando.set(true);
-    // Por enquanto o login é só visual. A autenticação de verdade (Spring Security) vem depois.
-    setTimeout(() => this.router.navigate(['/agenda']), 1200);
+    // Login de verdade: o backend confere e devolve a chave (token)
+    this.api.login(email.trim(), senha).subscribe({
+      next: r => {
+        localStorage.setItem('jjrota-token', r.token);
+        this.router.navigate(['/agenda']);
+      },
+      error: (e: HttpErrorResponse) => {
+        this.carregando.set(false);
+        this.erroLogin.set(
+          e.status === 401
+            ? 'E-mail ou senha inválidos'
+            : 'Servidor iniciando. Aguarde alguns segundos e tente de novo.',
+        );
+      },
+    });
   }
 
   // ===== Ondas sonoras do fundo =====

@@ -12,6 +12,11 @@ export class Api {
       ? 'http://localhost:8080/api'
       : 'https://jj-rota.onrender.com/api';
 
+  // ===== Login =====
+  login(email: string, senha: string): Observable<{ token: string }> {
+    return this.http.post<{ token: string }>(`${this.url}/auth/login`, { email, senha });
+  }
+
   // ===== Clientes =====
   listarClientes(): Observable<Cliente[]> {
     return this.http.get<Cliente[]>(`${this.url}/clientes`);

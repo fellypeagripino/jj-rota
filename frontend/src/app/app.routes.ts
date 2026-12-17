@@ -6,7 +6,7 @@ import { NovoPedido } from './pages/novo-pedido/novo-pedido';
 import { Clientes } from './pages/clientes/clientes';
 import { Fechamentos } from './pages/fechamentos/fechamentos';
 import { Comprovante } from './pages/comprovante/comprovante';
-
+import { authGuard } from './services/auth-guard';
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
   { path: 'login', component: Login },
@@ -15,6 +15,7 @@ export const routes: Routes = [
   {
     path: '',
     component: Shell,
+    canActivate: [authGuard],
     children: [
       { path: 'agenda', component: Agenda },
       { path: 'novo-pedido', component: NovoPedido },
