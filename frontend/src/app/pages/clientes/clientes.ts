@@ -19,6 +19,7 @@ export class Clientes {
   erro = signal('');
   aviso = signal('');
   editandoId = signal<string | null>(null);
+  salvando = signal(false); // trava o botão enquanto envia (evita cadastro duplicado)
 
   tipos: { valor: TipoCliente; nome: string }[] = [
     { valor: 'ORGAO_PUBLICO', nome: 'Órgão público' },
@@ -87,8 +88,8 @@ export class Clientes {
     this.mostrarForm.set(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-
   salvar() {
+    if (this.salvando()) return; // já está enviando: ignora o segundo clique
     this.erro.set('');
     if (!this.form.nome.trim() || !this.form.telefone.trim()) {
       this.erro.set('Preencha nome e telefone.');
@@ -100,8 +101,10 @@ export class Clientes {
       ? this.api.atualizarCliente(id, this.form)
       : this.api.cadastrarCliente(this.form);
 
+    this.salvando.set(true);
     pedido.subscribe({
       next: () => {
+        this.salvando.set(false);
         this.aviso.set(id ? 'Cliente atualizado!' : 'Cliente cadastrado!');
         this.form = this.formVazio();
         this.editandoId.set(null);
@@ -109,9 +112,13 @@ export class Clientes {
         this.carregar();
         setTimeout(() => this.aviso.set(''), 2500);
       },
-      error: (e: HttpErrorResponse) => this.erro.set(e.error?.erro ?? 'Não foi possível salvar.'),
+      error: (e: HttpErrorResponse) => {
+        this.salvando.set(false);
+        this.erro.set(e.error?.erro ?? 'Não foi possível salvar.');
+      },
     });
   }
+
   inativar(c: Cliente) {
     if (!confirm(`Inativar "${c.nome}"? Ele some da lista, mas o histórico continua guardado.`))
       return;
@@ -121,6 +128,7 @@ export class Clientes {
       setTimeout(() => this.aviso.set(''), 2500);
     });
   }
+
   private formVazio(): Cliente {
     return { nome: '', tipo: 'COMERCIO', cpfCnpj: '', telefone: '', cidade: 'Areial' };
   }

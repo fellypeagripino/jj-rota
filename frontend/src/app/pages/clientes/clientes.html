@@ -53,10 +53,11 @@
       <p class="alerta erro">{{ erro() }}</p>
     }
 
-    <button class="salvar" type="submit">
-      {{ editandoId() ? 'Salvar alterações' : 'Cadastrar cliente' }}
+    <button class="salvar" type="submit" [disabled]="salvando()">
+      {{ salvando() ? 'Salvando…' : editandoId() ? 'Salvar alterações' : 'Cadastrar cliente' }}
     </button>
   </form>
+  form>
 }
 
 <!-- ===== Busca ===== -->
