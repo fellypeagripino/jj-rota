@@ -14,6 +14,23 @@
   --raio: 16px;
 }
 
+// ===== Tema claro =====
+// Quando o <html> tiver data-tema="claro", essas cores substituem as do escuro
+:root[data-tema='claro'] {
+  color-scheme: light;
+  --fundo: #f4f6fa;
+  --superficie: #ffffff;
+  --superficie-2: #eef1f6;
+  --borda: #dfe3ea;
+  --texto: #0f1420;
+  --cinza: #5b6477;
+  --azul: #2f6bff;
+  --azul-claro: #1f4fd1;
+  --verde: #12924f;
+  --amarelo: #a87a00;
+  --vermelho: #d93a40;
+}
+
 * { box-sizing: border-box; }
 
 html, body { margin: 0; height: 100%; }
@@ -32,4 +49,22 @@ input:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--texto) !important;
   caret-color: var(--texto);
   transition: background-color 9999s;
+}
+
+// ===== Tema claro: campos de formulário (vale pra TODAS as telas) =====
+// Os campos tinham fundo escuro fixo; no claro eles usam as cores do tema.
+:root[data-tema='claro'] {
+  input,
+  select,
+  textarea {
+    background-color: var(--superficie-2) !important;
+    color: var(--texto) !important;
+    border-color: var(--borda) !important;
+  }
+
+  // Quando o Chrome preenche sozinho (autofill), também fica claro
+  input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--superficie-2) inset !important;
+    -webkit-text-fill-color: var(--texto) !important;
+  }
 }

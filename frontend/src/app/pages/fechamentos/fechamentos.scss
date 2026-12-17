@@ -167,3 +167,12 @@
     background: color-mix(in srgb, var(--vermelho) 12%, transparent);
   }
 }
+
+// No tema claro, os serviços NÃO marcados ficam claros (os marcados continuam azuis)
+:host-context([data-tema='claro']) .servicos li:not(.marcado) {
+  background: var(--superficie-2);
+  color: var(--texto);
+}
+
+
+

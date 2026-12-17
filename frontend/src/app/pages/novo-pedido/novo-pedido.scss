@@ -131,3 +131,34 @@
   &.ativo::before { content: '✓ '; }
 }
 .remover { color: var(--cinza); font-weight: 400; margin-left: 4px; text-decoration: underline; }
+
+// ===== Ajustes do tema claro (Novo pedido) =====
+:host-context([data-tema='claro']) {
+  // Contador de horas (− 3h +)
+  .contador {
+    background: var(--superficie-2);
+    border-color: var(--borda);
+
+    button {
+      background: var(--superficie);
+      border-color: var(--borda);
+      color: var(--texto);
+    }
+
+    strong {
+      color: var(--texto);
+    }
+  }
+
+  // Botão "Tabela · R$ 60/h"
+  .opcao {
+    color: var(--texto);
+    border-color: var(--borda);
+
+    &.ativo {
+      color: var(--azul);
+      border-color: var(--azul);
+    }
+  }
+}
+
