@@ -120,3 +120,35 @@
     &.hoje::after { background: #fff; }
   }
 }
+
+// ===== Botões de saída (modo motorista) =====
+.saida {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+
+.iniciar {
+  background: var(--azul);
+  color: #fff;
+}
+
+.finalizar {
+  background: color-mix(in srgb, var(--verde) 16%, transparent);
+  border-color: color-mix(in srgb, var(--verde) 40%, transparent);
+  color: var(--verde);
+}
+
+.aviso.ok {
+  color: var(--verde);
+}

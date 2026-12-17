@@ -47,6 +47,11 @@
   </div>
 </section>
 
+<!-- Aviso das saídas (iniciada / finalizada / erro) -->
+@if (mensagemSaida()) {
+  <p class="aviso ok">{{ mensagemSaida() }}</p>
+}
+
 <!-- ===== Lista ===== -->
 @if (carregando()) {
   <p class="aviso">Carregando agenda…</p>
@@ -88,6 +93,27 @@
         <div class="lado">
           <span class="status">{{ rotulo(s.status) }}</span>
           <strong class="valor">{{ s.valor | currency }}</strong>
+
+          <!-- Modo motorista: iniciar / finalizar a saída com GPS -->
+          @if (s.status === 'AGENDADO') {
+            <button
+              type="button"
+              class="saida iniciar"
+              (click)="iniciarSaida(s)"
+              [disabled]="processando() === s.id"
+            >
+              {{ processando() === s.id ? 'Pegando GPS…' : 'Iniciar saída' }}
+            </button>
+          } @else if (s.status === 'EM_ANDAMENTO') {
+            <button
+              type="button"
+              class="saida finalizar"
+              (click)="finalizarSaida(s)"
+              [disabled]="processando() === s.id"
+            >
+              {{ processando() === s.id ? 'Pegando GPS…' : 'Finalizar saída' }}
+            </button>
+          }
         </div>
       </li>
     }

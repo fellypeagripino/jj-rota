@@ -36,6 +36,22 @@ export class Api {
     return this.http.get<Servico[]>(`${this.url}/servicos/cliente/${clienteId}`);
   }
 
+
+  // ===== Saídas do carro (com localização do GPS) =====
+  iniciarSaida(
+    servicoId: string,
+    dados: { turno: 'MANHA' | 'TARDE'; latitude?: number; longitude?: number; rua?: string },
+  ): Observable<Servico> {
+    return this.http.post<Servico>(`${this.url}/servicos/${servicoId}/saidas`, dados);
+  }
+
+  finalizarSaida(
+    servicoId: string,
+    dados: { latitude?: number; longitude?: number },
+  ): Observable<Servico> {
+    return this.http.patch<Servico>(`${this.url}/servicos/${servicoId}/saidas/finalizar`, dados);
+  }
+
   // ===== Fechamentos =====
   listarFechamentos(): Observable<Fechamento[]> {
     return this.http.get<Fechamento[]>(`${this.url}/fechamentos`);
