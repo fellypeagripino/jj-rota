@@ -36,6 +36,12 @@ public class PublicoController {
         this.servicoRepository = servicoRepository;
     }
 
+    // Usado pelo cron-job.org a cada 10 min para o servidor do Render não dormir
+    @GetMapping("/ping")
+    public String ping() {
+        return "ok";
+    }
+    
     @GetMapping("/{tokenAcesso}")
     public ComprovantePublico comprovantes(@PathVariable String tokenAcesso) {
         Cliente cliente = clienteRepository.findByTokenAcesso(tokenAcesso)
