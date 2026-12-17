@@ -48,6 +48,8 @@ public class TratadorDeErros {
     // Qualquer outro erro: nunca mostra detalhes internos
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, String>> geral(Exception ex) {
+        // Registra o erro completo no log do servidor (o usuário continua vendo só a mensagem limpa)
+        ex.printStackTrace();
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(Map.of("erro", "Erro interno. Tente novamente."));
     }
