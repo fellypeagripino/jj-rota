@@ -6,7 +6,11 @@ import { Cliente, Comprovante, Fechamento, FormaPagamento, Servico } from '../mo
 @Injectable({ providedIn: 'root' })
 export class Api {
   private http = inject(HttpClient);
-  private url = 'http://localhost:8080/api';
+  // No PC usa o backend local; na internet usa o backend do Render
+  private url =
+    window.location.hostname === 'localhost'
+      ? 'http://localhost:8080/api'
+      : 'https://jj-rota.onrender.com/api';
 
   // ===== Clientes =====
   listarClientes(): Observable<Cliente[]> {
@@ -35,7 +39,6 @@ export class Api {
   servicosDoCliente(clienteId: string): Observable<Servico[]> {
     return this.http.get<Servico[]>(`${this.url}/servicos/cliente/${clienteId}`);
   }
-
 
   // ===== Saídas do carro (com localização do GPS) =====
   iniciarSaida(
