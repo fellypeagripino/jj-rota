@@ -7,9 +7,13 @@ import { Clientes } from './pages/clientes/clientes';
 import { Fechamentos } from './pages/fechamentos/fechamentos';
 import { Comprovante } from './pages/comprovante/comprovante';
 import { authGuard } from './services/auth-guard';
+import { Novidades } from './pages/novidades/novidades';
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
   { path: 'login', component: Login },
+  { path: 'c/:token', component: Comprovante },
+  { path: 'novidades', component: Novidades },
+  
 
   // Telas internas: ficam DENTRO do shell (com o menu)
   {

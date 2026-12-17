@@ -1,9 +1,9 @@
-import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import * as L from 'leaflet';
 import { Api } from '../../services/api';
 import { Comprovante as ComprovanteDados } from '../../models/modelos';
+import { Component, computed, inject, signal } from '@angular/core';
 
 @Component({
   selector: 'app-comprovante',
@@ -89,6 +89,37 @@ export class Comprovante {
     }
 
     mapa.fitBounds(L.latLngBounds(todos), { padding: [30, 30], maxZoom: 16 });
+  }
+
+    // ===== Dias contratados em ordem (do primeiro ao último), sem os cancelados =====
+  servicosEmOrdem = computed(() =>
+    [...(this.dados()?.servicos ?? [])]
+      .filter((s) => s.status !== 'CANCELADO')
+      .sort((a, b) => a.dataHora.localeCompare(b.dataHora)),
+  );
+
+  // ===== Situação ao vivo mostrada no topo =====
+  // rodando  → tem serviço EM_ANDAMENTO
+  // proximo  → ainda tem serviço agendado
+  // concluido → tudo cumprido
+  situacao = computed(() => {
+    const lista = this.servicosEmOrdem();
+    if (!lista.length) return null;
+
+    const rodando = lista.find((s) => s.status === 'EM_ANDAMENTO');
+    if (rodando) {
+      return { tipo: 'rodando', servico: rodando, saida: rodando.saidas.find((x) => !x.fim) };
+    }
+    const proximo = lista.find((s) => s.status === 'AGENDADO' || s.status === 'AGUARDANDO_MATERIAL');
+    if (proximo) {
+      return { tipo: 'proximo', servico: proximo, saida: undefined };
+    }
+    return { tipo: 'concluido', servico: lista[lista.length - 1], saida: undefined };
+  });
+
+  // Manhã ou tarde pela hora do serviço ("2026-12-15T08:00:00" → 08)
+  turno(dataHora: string) {
+    return Number(dataHora.slice(11, 13)) < 12 ? 'Manhã' : 'Tarde';
   }
 
   // Traduz o status do backend pra uma palavra amigável

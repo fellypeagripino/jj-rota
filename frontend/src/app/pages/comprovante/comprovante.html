@@ -22,13 +22,55 @@
       <p>Aqui você acompanha os serviços de carro de som contratados.</p>
     </section>
 
+    <!-- Status ao vivo -->
+    @if (situacao(); as st) {
+      <section class="status-vivo" [attr.data-tipo]="st.tipo">
+        @switch (st.tipo) {
+          @case ('rodando') {
+            <span class="selo"><i></i> Ao vivo</span>
+            <h2>O carro de som está rodando agora</h2>
+            <p>
+              Saída iniciada às {{ st.saida?.inicio | date: 'HH:mm' }} em {{ st.servico.cidade
+              }}{{ st.saida?.rua ? ' · ' + st.saida?.rua : '' }}.
+            </p>
+          }
+          @case ('proximo') {
+            <span class="selo"><i></i> Agendado</span>
+            <h2>Próxima divulgação</h2>
+            <p>
+              {{ st.servico.dataHora | date: "EEEE, dd/MM 'às' HH:mm" }} em {{ st.servico.cidade }}.
+            </p>
+          }
+          @default {
+            <span class="selo"><i></i> Concluído</span>
+            <h2>Serviço concluído com sucesso</h2>
+            <p>
+              Todos os dias contratados foram cumpridos. A JJ Publicidade agradece a preferência!
+            </p>
+            <a
+              class="contratar"
+              href="https://wa.me/5583981420259?text=Ol%C3%A1!%20Quero%20contratar%20o%20carro%20de%20som%20de%20novo."
+              target="_blank"
+              rel="noopener"
+              >Contratar de novo</a
+            >
+          }
+        }
+      </section>
+    }
+
     <!-- Resumo -->
     <section class="resumo">
-      <div><span>Serviços</span><strong>{{ d.servicos.length }}</strong></div>
-      <div><span>Contratadas</span><strong>{{ horasContratadas() }}h</strong></div>
-      <div><span>Cumpridas</span><strong>{{ horasCumpridas() }}h</strong></div>
+      <div>
+        <span>Serviços</span><strong>{{ d.servicos.length }}</strong>
+      </div>
+      <div>
+        <span>Contratadas</span><strong>{{ horasContratadas() }}h</strong>
+      </div>
+      <div>
+        <span>Cumpridas</span><strong>{{ horasCumpridas() }}h</strong>
+      </div>
     </section>
-
 
     <!-- Mapa: onde o carro começou e terminou cada saída -->
     @if (saidasComLocal().length) {
@@ -41,25 +83,27 @@
       </section>
     }
 
-    <!-- Lista de serviços -->
+        <!-- Dias contratados, em ordem -->
+    <h3 class="titulo-dias">Dias contratados</h3>
     <ul class="lista">
-      @for (s of d.servicos; track $index) {
+      @for (s of servicosEmOrdem(); track $index) {
         <li class="servico" [attr.data-status]="s.status">
           <div class="linha">
             <div>
               <strong>{{ s.dataHora | date: "EEEE, dd/MM" }}</strong>
-              <span>{{ s.dataHora | date: "HH:mm" }} · {{ s.horasContratadas }}h · {{ s.cidade }}</span>
+              <span>{{ turno(s.dataHora) }} · {{ s.dataHora | date: "HH:mm" }} · {{ s.horasContratadas }}h · {{ s.cidade }}</span>
             </div>
             <span class="status">{{ rotuloStatus(s.status) }}</span>
           </div>
           @if (s.descricao) {
             <p class="desc">{{ s.descricao }}</p>
           }
-          @if (s.saidas.length) {
-            <p class="saidas">
-              {{ s.saidas.length }} {{ s.saidas.length === 1 ? 'saída registrada' : 'saídas registradas' }}
-              · {{ s.horasCumpridas }}h cumpridas
-            </p>
+          @for (x of s.saidas; track x.numero) {
+            @if (x.fim) {
+              <p class="saida-linha">Rodou das {{ x.inicio | date: "HH:mm" }} às {{ x.fim | date: "HH:mm" }}{{ x.rua ? " · " + x.rua : "" }}</p>
+            } @else {
+              <p class="saida-linha agora">Rodando desde {{ x.inicio | date: "HH:mm" }}{{ x.rua ? " · " + x.rua : "" }}</p>
+            }
           }
         </li>
       } @empty {
@@ -70,7 +114,9 @@
 
   <!-- Rodapé com contato -->
   <footer class="rodape">
-    <a href="https://wa.me/5583981420259" target="_blank" rel="noopener">Falar com a JJ no WhatsApp</a>
+    <a href="https://wa.me/5583981420259" target="_blank" rel="noopener"
+      >Falar com a JJ no WhatsApp</a
+    >
     <span>JJ Publicidade · Areial-PB</span>
   </footer>
 </main>
