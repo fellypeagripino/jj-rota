@@ -29,6 +29,18 @@
       <div><span>Cumpridas</span><strong>{{ horasCumpridas() }}h</strong></div>
     </section>
 
+
+    <!-- Mapa: onde o carro começou e terminou cada saída -->
+    @if (saidasComLocal().length) {
+      <section class="mapa-bloco">
+        <div class="mapa-titulo">
+          <strong>Por onde o carro passou</strong>
+          <span><i class="ponto inicio"></i> Início <i class="ponto fim"></i> Fim</span>
+        </div>
+        <div id="mapa"></div>
+      </section>
+    }
+
     <!-- Lista de serviços -->
     <ul class="lista">
       @for (s of d.servicos; track $index) {

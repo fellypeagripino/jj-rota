@@ -209,3 +209,48 @@
     color: var(--cinza);
   }
 }
+
+// ===== Mapa das saídas =====
+.mapa-bloco {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.mapa-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  font-size: 13px;
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--cinza);
+  }
+}
+
+.ponto {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+
+  &.inicio {
+    background: #2fd47a;
+  }
+  &.fim {
+    background: #2f6bff;
+    margin-left: 8px;
+  }
+}
+
+// O Leaflet precisa de uma altura definida, senão o mapa fica com 0px
+#mapa {
+  height: 260px;
+  width: 100%;
+}
+
